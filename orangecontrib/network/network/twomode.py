@@ -81,7 +81,7 @@ def _weight_geodeg(edges, **_):
     return _normalize(
         edges,
         np.sqrt(edges.count_nonzero(axis=0)[None, :]),
-        np.sqrt(edges.count_nonzero(axis=1)[:, None]).reshape(edges.shape[1], 1))
+        np.sqrt(edges.count_nonzero(axis=1)[:, None]))
 
 
 @_dot_edges

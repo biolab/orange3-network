@@ -181,6 +181,31 @@ class TestTwoMode(unittest.TestCase):
                       [0, 0]])
         )
 
+    def test_geodeg_non_square(self):
+        net = _create_net(((0, 4, 1.), (4, 1, 5), (1, 5, 3),
+                           (2, 4, 4), (2, 5, 2), (3, 6, 6)))
+        s = np.sqrt
+
+        net1 = tm.to_single_mode(
+            net,
+            np.array([True] * 4 + [False] * 3),
+            np.array([False] * 4 + [True] * 3),
+            tm.WeightGeoDeg)
+        expected = np.zeros((4, 4))
+        expected[0, 1] = 1 / s(3) * 5 / s(6)
+        expected[0, 2] = 1 / s(3) * 4 / s(6)
+        expected[1, 2] = 5 / s(6) * 4 / s(6) + 3 / s(4) * 2 / s(4)
+        np.testing.assert_almost_equal(net1.edges[0].edges.todense(), expected)
+
+        net2 = tm.to_single_mode(
+            net,
+            np.array([False] * 4 + [True] * 3),
+            np.array([True] * 4 + [False] * 3),
+            tm.WeightGeoDeg)
+        expected2 = np.zeros((3, 3))
+        expected2[0, 1] = 5 / s(6) * 3 / s(4) + 4 / s(6) * 2 / s(4)
+        np.testing.assert_almost_equal(net2.edges[0].edges.todense(), expected2)
+
 
 if __name__ == "__main__":
     unittest.main()
